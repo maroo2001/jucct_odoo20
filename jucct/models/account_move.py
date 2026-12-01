@@ -81,9 +81,9 @@ class AccountMove(models.Model):
                     due_date = base_date + relativedelta(days=line.nb_days)
 
                     rows.append({
-                        _('label'): move.invoice_payment_term_id.name,
-                        _('amount'): amount,
-                        _('due_date'): due_date,
+                        'label': move.invoice_payment_term_id.name,
+                        'amount': amount,
+                        'due_date': due_date,
                     })
 
             # =====================================================
@@ -102,9 +102,9 @@ class AccountMove(models.Model):
                 for m in months:
                     due_date = m + relativedelta(months=1) - timedelta(days=1)
                     rows.append({
-                        _('label'): m.strftime('%B %Y'),  # 🔥 CHANGED
-                        _('amount'): monthly_amount,
-                        _('due_date'): due_date,
+                        'label': m.strftime('%B %Y'),  # 🔥 CHANGED
+                        'amount': monthly_amount,
+                        'due_date': due_date,
                     })
 
 
@@ -239,20 +239,26 @@ class AccountMove(models.Model):
             # =====================================================
             # 6️⃣ HTML Rendering
             # =====================================================
-            html = _("""
+            th_period = _("Period")
+            th_due = _("Due Date")
+            th_amount = _("Amount")
+            th_paid = _("Paid")
+            th_remaining = _("Remaining")
+            th_status = _("Status")
+            html = f"""
             <table class="table table-sm o_report_table w-100" style="width:100%;">
                 <thead>
                     <tr style="border-bottom:1px solid #000;">
-                        <th>Period</th>
-                        <th>Due Date</th>
-                        <th class="text-right">Amount</th>
-                        <th class="text-right">Paid</th>
-                        <th class="text-right">Remaining</th>
-                        <th>Status</th>
+                        <th>{th_period}</th>
+                        <th>{th_due}</th>
+                        <th class="text-right">{th_amount}</th>
+                        <th class="text-right">{th_paid}</th>
+                        <th class="text-right">{th_remaining}</th>
+                        <th>{th_status}</th>
                     </tr>
                 </thead>
                 <tbody>
-            """)
+            """
 
             for r in rows:
                 status = _("Late") if r['late'] else (_("Paid") if r['remaining'] == 0 else _("Unpaid"))

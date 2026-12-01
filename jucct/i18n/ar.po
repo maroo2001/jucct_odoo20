@@ -7783,3 +7783,34 @@ msgstr "نشط"
 #: code:addons/jucct/models/student_bulk_enrollment.py:13
 msgid "Expired"
 msgstr "منتهي"
+
+
+#. module: jucct
+#. odoo-python
+#: code:addons/jucct/models/account_move.py:0
+msgid "Period"
+msgstr "الفترة"
+
+#. module: jucct
+#. odoo-python
+#: code:addons/jucct/models/account_move.py:0
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: jucct
+#. odoo-python
+#: code:addons/jucct/models/account_move.py:0
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: jucct
+#. odoo-python
+#: code:addons/jucct/models/account_move.py:0
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: jucct
+#. odoo-python
+#: code:addons/jucct/models/account_move.py:0
+msgid "Status"
+msgstr "الحالة"

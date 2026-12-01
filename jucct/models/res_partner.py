@@ -346,10 +346,19 @@ class Student(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        """التحقق من تاريخ الميلاد عند إنشاء سجل جديد"""
+        arabic = None
         for vals in vals_list:
-            if vals.get('edu_type') == 'student' and not vals.get('date_of_birth'):
-                raise ValidationError(_("Date of Birth is required for students."))
+            if vals.get('edu_type') == 'student':
+                if not vals.get('date_of_birth'):
+                    raise ValidationError(_("Date of Birth is required for students."))
+                # Students default to Arabic (receipts print in the student's language)
+                if not vals.get('lang') or vals.get('lang') == 'en_US':
+                    if arabic is None:
+                        arabic = self.env['res.lang'].search(
+                            [('code', '=like', 'ar%'), ('active', '=', True)],
+                            order='code', limit=1)
+                    if arabic:
+                        vals['lang'] = arabic.code
         return super(Student, self).create(vals_list)
 
     def write(self, vals):
